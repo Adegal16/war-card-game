@@ -1,4 +1,5 @@
 import random 
+import matplotlib.pyplot as plt
 
 #Creating Card class 
 
@@ -120,11 +121,12 @@ def game_play():
     for i in range(len(Game_deck.deck)//2):
         Player_1.hand.hand.append(Game_deck.deck[2*i+1])
         Player_2.hand.hand.append(Game_deck.deck[2*i])
-   
+
+    Tracker_1 = [len(Player_1.hand.hand)]
     count = 0
     while len(Player_1.hand.hand) and len(Player_2.hand.hand) and play_round(Player_1,Player_2) :
         count += 1 
-        pass
+        Tracker_1.append(len(Player_1.hand.hand))
 
 
     if len(Player_1.hand.hand) == 0 :
@@ -134,5 +136,18 @@ def game_play():
     if len(Player_2.hand.hand) == 0 :
             print(f"{Player_2.name} has lost")
 
+    Tracker_2 = [len(Game_deck.deck) - x for x in Tracker_1]
+
     print(count)
+    print(Tracker_1)
+
+    # Ploting the hand size of each player in every round
+    plt.title("Hand size over time")
+    plt.xlabel("Round")
+    plt.ylabel("Cards")
+    plt.plot(Tracker_1, label = Player_1.name)
+    plt.plot(Tracker_2, label = Player_2.name)
+    plt.legend()
+    plt.show()
+
 game_play()
