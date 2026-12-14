@@ -121,8 +121,9 @@ def game_play():
         Player_1.hand.hand.append(Game_deck.deck[2*i+1])
         Player_2.hand.hand.append(Game_deck.deck[2*i])
    
-   
+    count = 0
     while len(Player_1.hand.hand) and len(Player_2.hand.hand) and play_round(Player_1,Player_2) :
+        count += 1 
         pass
 
 
@@ -131,7 +132,7 @@ def game_play():
     
     
     if len(Player_2.hand.hand) == 0 :
-            print("f{Player_2.name} has lost")
+            print(f"{Player_2.name} has lost")
 
-
+    print(count)
 game_play()
