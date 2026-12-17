@@ -123,6 +123,7 @@ def game_play():
         Player_2.hand.hand.append(Game_deck.deck[2*i])
 
     Tracker_1 = [len(Player_1.hand.hand)]
+
     count = 0
     while len(Player_1.hand.hand) and len(Player_2.hand.hand) and play_round(Player_1,Player_2) :
         count += 1 
@@ -130,24 +131,13 @@ def game_play():
 
 
     if len(Player_1.hand.hand) == 0 :
-        print(f"{Player_1.name} has lost")
-    
+        return (Player_2.name,count,Tracker_1)
     
     if len(Player_2.hand.hand) == 0 :
-            print(f"{Player_2.name} has lost")
+            return (Player_1.name,count,Tracker_1)
 
-    Tracker_2 = [len(Game_deck.deck) - x for x in Tracker_1]
 
-    print(count)
-    print(Tracker_1)
 
-    # Ploting the hand size of each player in every round
-    plt.title("Hand size over time")
-    plt.xlabel("Round")
-    plt.ylabel("Cards")
-    plt.plot(Tracker_1, label = Player_1.name)
-    plt.plot(Tracker_2, label = Player_2.name)
-    plt.legend()
-    plt.show()
 
-game_play()
+
+print(game_play())
