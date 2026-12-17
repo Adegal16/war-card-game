@@ -123,6 +123,7 @@ def game_play():
         Player_2.hand.hand.append(Game_deck.deck[2*i])
 
     Tracker_1 = [len(Player_1.hand.hand)]
+
     count = 0
     while len(Player_1.hand.hand) and len(Player_2.hand.hand) and play_round(Player_1,Player_2) :
         count += 1 
@@ -130,24 +131,48 @@ def game_play():
 
 
     if len(Player_1.hand.hand) == 0 :
-        print(f"{Player_1.name} has lost")
-    
+        return (Player_2.name,count,Tracker_1)
     
     if len(Player_2.hand.hand) == 0 :
-            print(f"{Player_2.name} has lost")
+            return (Player_1.name,count,Tracker_1)
 
-    Tracker_2 = [len(Game_deck.deck) - x for x in Tracker_1]
 
-    print(count)
-    print(Tracker_1)
 
-    # Ploting the hand size of each player in every round
-    plt.title("Hand size over time")
-    plt.xlabel("Round")
-    plt.ylabel("Cards")
-    plt.plot(Tracker_1, label = Player_1.name)
-    plt.plot(Tracker_2, label = Player_2.name)
-    plt.legend()
-    plt.show()
 
-game_play()
+
+
+
+def simulation(n):
+    results = []
+    for i in range(n):
+        winner, rounds, _ = game_play()
+        results.append((winner,rounds))
+
+    return results
+
+
+def average(simulation_result):
+    total = 0 
+    for i in range(len(simulation_result)):
+        total += simulation_result[i][1]
+
+    return total / len(simulation_result)
+
+def win_rate(simulation_result,name):
+
+    win = 0 
+    for i in range(len(simulation_result)):
+        if simulation_result[i][0] == name:
+            win += 1 
+
+    return win / len(simulation_result) * 100
+
+if __name__ == "__main__":
+
+    simulation_result = simulation(n=10000)
+    print(average(simulation_result))
+    print(win_rate(simulation_result, "Alex"))
+    print(win_rate(simulation_result, "Tom"))
+
+
+   
