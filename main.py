@@ -150,7 +150,6 @@ def simulation(n):
 
     return results
 
-simulation_result = simulation(n=100000)
 
 def average(simulation_result):
     total = 0 
@@ -168,12 +167,12 @@ def win_rate(simulation_result,name):
 
     return win / len(simulation_result) * 100
 
+if __name__ == "__main__":
 
-print(average(simulation_result))
-print(win_rate(simulation_result, "Alex"))
-print(win_rate(simulation_result, "Tom"))
+    simulation_result = simulation(n=10000)
+    print(average(simulation_result))
+    print(win_rate(simulation_result, "Alex"))
+    print(win_rate(simulation_result, "Tom"))
 
 
-lengths = [r for w, r in simulation_result]
-plt.hist(lengths, bins=50)
-plt.show()
+   
