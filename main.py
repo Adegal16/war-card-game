@@ -140,4 +140,15 @@ def game_play():
 
 
 
-print(game_play())
+
+
+def simulation(n):
+    results = []
+    for i in range(n):
+        winner, rounds, _ = game_play()
+        results.append((winner,rounds))
+
+    return results
+
+
+print(simulation(5))
