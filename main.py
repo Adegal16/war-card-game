@@ -150,5 +150,30 @@ def simulation(n):
 
     return results
 
+simulation_result = simulation(n=100000)
 
-print(simulation(5))
+def average(simulation_result):
+    total = 0 
+    for i in range(len(simulation_result)):
+        total += simulation_result[i][1]
+
+    return total / len(simulation_result)
+
+def win_rate(simulation_result,name):
+
+    win = 0 
+    for i in range(len(simulation_result)):
+        if simulation_result[i][0] == name:
+            win += 1 
+
+    return win / len(simulation_result) * 100
+
+
+print(average(simulation_result))
+print(win_rate(simulation_result, "Alex"))
+print(win_rate(simulation_result, "Tom"))
+
+
+lengths = [r for w, r in simulation_result]
+plt.hist(lengths, bins=50)
+plt.show()
